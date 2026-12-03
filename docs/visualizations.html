@@ -89,16 +89,34 @@
     </section>
 
     <section class="viz">
-      <h2>Visualization 3: Title</h2>
-      <div id="vis3" class="chart"></div>
-      <p class="takeaway"><strong>Takeaway:</strong> What this chart shows and what the reader should learn.</p>
+      <h2>3. Forgetting Curve: Recall by Time Since Last Practice</h2>
+      <p>The top chart pools all six languages, and the panels below split the same curve by language.
+        Each point is the average recall for words practiced again after that gap.</p>
+      <div class="chart">
+        <iframe src="charts/chart3.html" title="Forgetting Curve: Recall by Time Since Last Practice"></iframe>
+      </div>
+      <p class="takeaway"><strong>Takeaway:</strong> Recall drops as more time passes since a word was last practiced,
+        from 90.3% for repeats within the hour to 85.0% after more than a month. The top chart's y-axis is zoomed in,
+        so the full drop is about five percentage points. English shows the clearest decline, falling from about 90% to
+        82 to 86% after 8 days. French, German, and Spanish are bumpier, and Italian and Portuguese swing widely because
+        their later bins hold very few records.</p>
     </section>
 
     <section class="viz">
-      <h2>Visualization 4</h2>
+      <h2>4. Past Accuracy vs. Current Recall</h2>
+      <p>The gray dot is the average past accuracy for each group and the blue dot is the average recall in the current lesson. 
+        Use the dropdown to focus on a single language, or leave it on &ldquo;All.&rdquo; Hover over a dot for the average and 
+        the sample size.</p>
       <div class="chart">
-        <iframe src="charts/chartx.html" title="4"></iframe>
-      <p class="takeaway"><strong>Takeaway:</strong> What this chart shows and what the reader should learn.</p>
+        <iframe src="charts/chart4.html" title="Past Accuracy vs. Current Recall"></iframe>
+      </div>
+      <p class="takeaway"><strong>Takeaway:</strong> A learner's past accuracy on a word only loosely predicts how they
+        will do next. Past accuracy ranges from about 50% to 100% across the groups, but current recall stays between
+        about 82% and 91%. Words learners previously got right 60% of the time or less are recalled at about 82%, while words with a
+        perfect record are recalled at 90.8%, so a weak history does not doom a word and a perfect one does not guarantee success.
+        The same pattern shows up in every language: words with the weakest history are recalled well above their past accuracy,
+        and words with a perfect history are recalled at only about 90&ndash;95%. English and Spanish show it most cleanly, with recall climbing 
+        from about 78% for the weakest history to about 90&ndash;92% for the strongest.</p>
     </section>
 
     <section class="viz">
