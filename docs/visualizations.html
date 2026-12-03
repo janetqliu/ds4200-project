@@ -177,19 +177,21 @@
 
     <section id="summary">
       <h2>Summary of Findings</h2>
-      <p>Overall, learners remember most words well no matter which language they study, and the differences between
-        languages are small enough (only about two percentage points) that the choice of language tells us little about
-        how well someone will do. What seems to matter more is how practice is spaced. Recall falls from 90.3% for words
-        repeated within the hour to 85.0% after more than a month, which is the kind of forgetting that spaced repetition
-        is meant to counter, while how many times a word has been seen shows no clear trend. Past accuracy only loosely
-        predicts the next attempt, since weak-history words are still recalled about 82% of the time while perfect-history
-        words are recalled at 90.8%, so a weak record doesn't rule out recall and a perfect one doesn't ensure it.</p>
-      <p>Finally, how people use the app varies much more than how well they recall. Lessons per time slot range widely
-        by hour and day, yet recall stays within a narrow band across the week. This means that the time someone practices
-        seems to have little effect on how much they remember. Together, this suggests that in-app recall is steady and
-        high, and that the spacing between practices is the clearest pattern in our data that lines up with it.</p>
-      <h3>Future Work</h3>
-      <p>Describe what could be explored next or how the analysis could be extended.</p>
+          <p>Our visualizations point to three main conclusions about how students learn on Duolingo. First, recall is 
+        consistently high and similar across all six languages, staying mostly between 87% and 91%. 
+        This suggests that differences between languages, such as French being slightly harder, matter less than we expected. 
+        Second, timing matters more than language. Recall declines steadily as more time passes since a word was last 
+        practiced, and practice and recall both dip mid-week, which matches the classic forgetting curve and points 
+        to the value of regular review. Third, more practice does not necessarily mean better recall. 
+        Heavily practiced words and words with a weak history behave in ways that suggest Duolingo's 
+        algorithm resurfaces difficult words more often, so exposure reflects struggle as much as it causes learning.</p>
+      <h2>Future Work</h2>
+      <p>A natural next step would be to scale up to the full Duolingo dataset, which has millions of records instead of
+         our 5,000-record sample. A larger sample would show whether our tentative patterns, like the mid-week dip and 
+         lower recall for heavily practiced words, are consistent with a more full population. We could also fit 
+         statistical models, such as half-life regression or mixed-effects models, to separate the effects of 
+         time, exposure, and word difficulty. These models would also let us test whether Duolingo's algorithm 
+         resurfaces difficult words more often.</p>
     </section>
 
   </main>
