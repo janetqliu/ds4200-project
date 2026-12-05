@@ -9,10 +9,15 @@
   <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
+  <!-- D3 and d3-cloud for the word cloud -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.js"></script>
   <style>
     /* Word cloud section: centered picture with pill-style language buttons underneath */
     .wordcloud-chart { text-align: center; }
-    .wordcloud-chart img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+    .wordcloud-chart svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+    .wordcloud-chart text { font-family: "DejaVu Sans Mono", "Droid Sans Mono", Consolas, monospace; cursor: default; }
+    .wordcloud-tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.85rem; opacity: 0; transition: opacity 0.1s; }
     .wordcloud-picker {
       display: flex;
       justify-content: center;
@@ -155,7 +160,7 @@
       <h2>7. Most Practiced Words by Language</h2>
       <p>Pick a language to see which words learners practiced the most. Bigger words were practiced more often.</p>
       <div class="chart wordcloud-chart">
-        <img id="wordcloud-img" src="images/wordcloud_en.png" alt="Word cloud of the most practiced English words">
+        <div id="wordcloud" role="img" aria-label="Word cloud of the most practiced English words"></div>
       </div>
       <div id="wordcloud-picker" class="wordcloud-picker">
         <label><input type="radio" name="wordcloud-lang" value="en" checked><span>English</span></label>
@@ -201,13 +206,60 @@
   </footer>
 
   <script>
-    // Word cloud language picker: swap the image when a radio button is chosen.
+    // Word cloud drawn with D3 + d3-cloud from wordcloud.json (exported by analysis.ipynb)
     const cloudNames = { en: "English", es: "Spanish", fr: "French", de: "German" };
-    document.querySelectorAll('input[name="wordcloud-lang"]').forEach(function (radio) {
-      radio.addEventListener("change", function () {
-        const img = document.getElementById("wordcloud-img");
-        img.src = "images/wordcloud_" + radio.value + ".png";
-        img.alt = "Word cloud of the most practiced " + cloudNames[radio.value] + " words";
+    const cloudW = 900, cloudH = 500;
+    let cloudData = null;
+    const cloudBox = d3.select("#wordcloud");
+    const cloudTip = d3.select("body").append("div").attr("class", "wordcloud-tip");
+
+    // Seeded random so each language always lays out the same way
+    function seeded(seed) {
+      return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    }
+
+    function drawCloud(code) {
+      const words = cloudData[code];
+      const size = d3.scaleSqrt()
+        .domain([d3.min(words, d => d.count), d3.max(words, d => d.count)])
+        .range([12, 90]);
+      const rand = seeded(42);
+      const color = () => d3.interpolateViridis(rand() * 0.9); // random viridis colors like the original
+
+      d3.layout.cloud().size([cloudW, cloudH])
+        .words(words.map(d => ({ text: d.text, count: d.count })))
+        .padding(2)
+        .random(seeded(7))
+        .rotate(() => (rand() < 0.1 ? 90 : 0))   // mostly horizontal
+        .font("monospace")
+        .fontSize(d => size(d.count))
+        .on("end", function (placed) {
+          cloudBox.selectAll("*").remove();
+          const svg = cloudBox.append("svg")
+            .attr("viewBox", [0, 0, cloudW, cloudH])
+            .attr("width", cloudW).attr("height", cloudH)
+            .style("background", "#fff");
+          svg.append("g").attr("transform", `translate(${cloudW / 2},${cloudH / 2})`)
+            .selectAll("text").data(placed).join("text")
+            .attr("text-anchor", "middle")
+            .attr("transform", d => `translate(${d.x},${d.y}) rotate(${d.rotate})`)
+            .style("font-size", d => d.size + "px")
+            .style("fill", color)
+            .text(d => d.text)
+            .on("mousemove", (e, d) => cloudTip
+              .style("opacity", 1).style("left", (e.pageX + 12) + "px").style("top", (e.pageY - 28) + "px")
+              .text(d.text + ": practiced " + d.count + (d.count === 1 ? " time" : " times")))
+            .on("mouseout", () => cloudTip.style("opacity", 0));
+          cloudBox.attr("aria-label", "Word cloud of the most practiced " + cloudNames[code] + " words");
+        })
+        .start();
+    }
+
+    d3.json("wordcloud.json").then(function (data) {
+      cloudData = data;
+      drawCloud("en");
+      document.querySelectorAll('input[name="wordcloud-lang"]').forEach(function (radio) {
+        radio.addEventListener("change", function () { drawCloud(radio.value); });
       });
     });
   </script>
