@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: "feather";
   src: url("fonts/feather.ttf") format("truetype");
@@ -16,7 +15,7 @@ body {
   line-height: 1.6;
   margin: 0;
   color: #222;
-  background: #fff;
+  background: #eef7ef;   /* pale green page background */
 }
 
 header, main, footer {
@@ -53,16 +52,6 @@ section {
   margin-bottom: 2rem;
 }
 
-.chart {
-  width: 100%;
-  overflow-x: auto;
-  margin: 1rem 0;
-}
-
-.chart img {
-  max-width: 100%;
-}
-
 .placeholder {
   border: 1px dashed #999;
   padding: 3rem 1rem;
@@ -76,9 +65,123 @@ footer {
   font-size: 0.9rem;
 }
 
+/* ---------- Cards (both pages) ---------- */
+
+/* White box that holds a header card and its content */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.75rem 2rem 2rem;
+  margin: 2rem auto;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Light green header card at the top of each white box */
+.group-header {
+  background: #d9efdc;
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.group-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2e6b3a;
+}
+
+.group-title { margin: 0; }
+.group-label + .group-title { margin-top: 0.2rem; }
+.group-intro { margin: 0.5rem 0 0; }
+
+/* ---------- Visualizations page ---------- */
+
+/* Jump links at the top, styled as h2 headings */
+.group-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+  margin: 1.5rem 0 0;
+}
+.group-nav h2 { margin: 0; }
+.group-nav a {
+  margin-right: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.group-nav a:hover,
+.group-nav a:focus-visible {
+  color: #1e5631;
+  text-decoration: underline;
+}
+
+/* Figures inside a part sit directly on the white box, separated by a thin rule */
+.card .viz {
+  margin: 0;
+  padding: 1.5rem 0 0;
+}
+.card .viz + .viz {
+  border-top: 1px solid #e2ece3;
+  margin-top: 1.5rem;
+}
+
+/* One standard frame for every visualization */
+.chart {
+  width: 100%;
+  margin: 1rem auto;
+  text-align: center;
+}
+
 .chart iframe {
   display: block;
   width: 100%;
-  height: 400px;
+  height: 560px;   /* fallback; resized to fit the chart on load */
   border: none;
 }
+
+.chart img {
+  max-width: 100%;
+}
+
+/* Tableau dashboard: scaled to fit the box so nothing needs scrolling */
+.tableau-fit { width: 100%; overflow: hidden; }
+.tableau-fit .tableauPlaceholder { transform-origin: 0 0; }
+
+/* Word cloud: centered picture with pill-style language buttons underneath */
+.wordcloud-chart img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+}
+
+.wordcloud-picker {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1.25rem;
+}
+.wordcloud-picker label { cursor: pointer; }
+.wordcloud-picker input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wordcloud-picker span {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid #1a5fb4;
+  border-radius: 999px;
+  color: #1a5fb4;
+  background: #fff;
+  transition: background 0.15s, color 0.15s;
+}
+.wordcloud-picker label:hover span { background: #e8f0fb; }
+.wordcloud-picker input:checked + span { background: #1a5fb4; color: #fff; }
+.wordcloud-picker input:focus-visible + span { outline: 3px solid #99c1f1; outline-offset: 2px; }

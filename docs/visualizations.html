@@ -9,41 +9,6 @@
   <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
-  <!-- D3 and d3-cloud for the word cloud -->
-  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.js"></script>
-  <style>
-    /* Word cloud section: centered picture with pill-style language buttons underneath */
-    .wordcloud-chart { text-align: center; }
-    .wordcloud-chart svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
-    .wordcloud-chart text { font-family: "DejaVu Sans Mono", "Droid Sans Mono", Consolas, monospace; cursor: default; }
-    .wordcloud-tip { position: absolute; pointer-events: none; background: #222; color: #fff; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.85rem; opacity: 0; transition: opacity 0.1s; }
-    .wordcloud-picker {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 0.5rem 0 1.25rem;
-    }
-    .wordcloud-picker label { cursor: pointer; }
-    .wordcloud-picker input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .wordcloud-picker span {
-      display: inline-block;
-      padding: 0.45rem 1.1rem;
-      border: 1px solid #1a5fb4;
-      border-radius: 999px;
-      color: #1a5fb4;
-      background: #fff;
-      transition: background 0.15s, color 0.15s;
-    }
-    .wordcloud-picker label:hover span { background: #e8f0fb; }
-    .wordcloud-picker input:checked + span { background: #1a5fb4; color: #fff; }
-    .wordcloud-picker input:focus-visible + span { outline: 3px solid #99c1f1; outline-offset: 2px; }
-  </style>
 </head>
 <body>
 
@@ -57,6 +22,20 @@
   </header>
 
   <main>
+
+    <nav class="group-nav" aria-label="Figure groups">
+      <h2><a href="#accuracy">1. Historical Accuracy</a></h2>
+      <h2><a href="#recall">2. Current Recall</a></h2>
+      <h2><a href="#context">3. Who Learns What, and When</a></h2>
+      <h2><a href="#dashboard">4. Learning Patterns Dashboard</a></h2>
+    </nav>
+
+    <div class="viz-group card" id="accuracy">
+      <div class="group-header">
+        <p class="group-label">Part 1</p>
+        <h2 class="group-title">Historical Accuracy</h2>
+        <p class="group-intro"><strong>Accuracy</strong> is how often a learner got a word right in all of their sessions <em>before</em> the current lesson (correct answers &divide; times seen). These figures look at past performance and how well it carries into the next lesson.</p>
+      </div>
 
     <section class="viz">
       <h2>1. Mean Historical Accuracy by Language Learned</h2>
@@ -73,7 +52,33 @@
     </section>
 
     <section class="viz">
-      <h2>2. Average Recall by Number of Past Exposures</h2>
+      <h2>2. Past Accuracy vs. Current Recall</h2>
+      <p>The gray dot is the average past accuracy for each group and the blue dot is the average recall in the current lesson. 
+        Use the dropdown to focus on a single language, or leave it on &ldquo;All.&rdquo; Hover over a dot for the average and 
+        the sample size.</p>
+      <div class="chart">
+        <iframe src="charts/chart4.html" title="Past Accuracy vs. Current Recall"></iframe>
+      </div>
+      <p class="takeaway"><strong>Takeaway:</strong> A learner's past accuracy on a word only loosely predicts how they
+        will do next. Past accuracy ranges from about 50% to 100% across the groups, but current recall stays between
+        about 82% and 91%. Words learners previously got right 60% of the time or less are recalled at about 82%, while words with a
+        perfect record are recalled at 90.8%, so a weak history does not doom a word and a perfect one does not guarantee success.
+        The same pattern shows up in every language: words with the weakest history are recalled well above their past accuracy,
+        and words with a perfect history are recalled at only about 90&ndash;95%. English and Spanish show it most cleanly, with recall climbing 
+        from about 78% for the weakest history to about 90&ndash;92% for the strongest.</p>
+    </section>
+
+    </div>
+
+    <div class="viz-group card" id="recall">
+      <div class="group-header">
+        <p class="group-label">Part 2</p>
+        <h2 class="group-title">Current Recall</h2>
+        <p class="group-intro"><strong>Recall</strong> is how often a learner got a word right <em>within the current lesson</em>. These figures look at what helps or hurts recall: how many times a word has been seen, how long ago it was last practiced, and which day of the week the lesson happened.</p>
+      </div>
+
+    <section class="viz">
+      <h2>3. Average Recall by Number of Past Exposures</h2>
       <p>Use the dropdown to focus on a single language, or leave it on &ldquo;All&rdquo;
         for the overall pattern. Hover any point for the average and the sample size for each bin.</p>
       <div class="chart">
@@ -94,7 +99,7 @@
     </section>
 
     <section class="viz">
-      <h2>3. Forgetting Curve: Recall by Time Since Last Practice</h2>
+      <h2>4. Forgetting Curve: Recall by Time Since Last Practice</h2>
       <p>The top chart shows the average across all six languages, and the panels below break it down by language.
         Each point is the average recall for words practiced again after that gap.</p>
       <div class="chart">
@@ -105,23 +110,6 @@
         so the full drop is about five percentage points. English shows the clearest decline, falling from about 90% to
         82 to 86% after 8 days. French, German, and Spanish are bumpier, and Italian and Portuguese swing widely because
         their later bins hold very few records.</p>
-    </section>
-
-    <section class="viz">
-      <h2>4. Past Accuracy vs. Current Recall</h2>
-      <p>The gray dot is the average past accuracy for each group and the blue dot is the average recall in the current lesson. 
-        Use the dropdown to focus on a single language, or leave it on &ldquo;All.&rdquo; Hover over a dot for the average and 
-        the sample size.</p>
-      <div class="chart">
-        <iframe src="charts/chart4.html" title="Past Accuracy vs. Current Recall"></iframe>
-      </div>
-      <p class="takeaway"><strong>Takeaway:</strong> A learner's past accuracy on a word only loosely predicts how they
-        will do next. Past accuracy ranges from about 50% to 100% across the groups, but current recall stays between
-        about 82% and 91%. Words learners previously got right 60% of the time or less are recalled at about 82%, while words with a
-        perfect record are recalled at 90.8%, so a weak history does not doom a word and a perfect one does not guarantee success.
-        The same pattern shows up in every language: words with the weakest history are recalled well above their past accuracy,
-        and words with a perfect history are recalled at only about 90&ndash;95%. English and Spanish show it most cleanly, with recall climbing 
-        from about 78% for the weakest history to about 90&ndash;92% for the strongest.</p>
     </section>
 
     <section class="viz">
@@ -139,6 +127,15 @@
         few observations. For example, Portuguese's 71% on Tuesday comes from only 14 observations, so individual language patterns
          should be read with caution.</p>
     </section>
+
+    </div>
+
+    <div class="viz-group card" id="context">
+      <div class="group-header">
+        <p class="group-label">Part 3</p>
+        <h2 class="group-title">Who Learns What, and When</h2>
+        <p class="group-intro">These figures step back from performance to describe the learners themselves: which language pairs they study, which words they practice most, and when they practice.</p>
+      </div>
 
     <section class="viz">
       <h2>6. Learning Flow Between Languages</h2>
@@ -160,7 +157,7 @@
       <h2>7. Most Practiced Words by Language</h2>
       <p>Pick a language to see which words learners practiced the most. Bigger words were practiced more often.</p>
       <div class="chart wordcloud-chart">
-        <div id="wordcloud" role="img" aria-label="Word cloud of the most practiced English words"></div>
+        <img id="wordcloud-img" src="images/wordcloud_en.png" alt="Word cloud of the most practiced English words">
       </div>
       <div id="wordcloud-picker" class="wordcloud-picker">
         <label><input type="radio" name="wordcloud-lang" value="en" checked><span>English</span></label>
@@ -171,16 +168,50 @@
       <p class="takeaway"><strong>Takeaway:</strong> This visualization shows the most frequently practiced words in each language, with the size of each word indicating its frequency. Filler words like "the" and "a" are removed so that we can focus on the most important terms. Three themes emerged from these visualizations. The first theme is that across most languages there are certain words that are frequently practiced. This includes verbs that cover eating and drinking, which are the largest in most of the word clouds. Common nouns, or more specifically person nouns (like "man", "girl", "boy"), are also prominently featured. The final theme we see in these clouds is the prominence of food nouns. Even if you only read English, the same pattern appears across languages. Eat, come, and mange or man, hombre, and homme have similar relative sizes across clouds and mean the same thing in their respective languages. This likely reflects Duolingo's consistent focus on high-frequency vocabulary.</p>
     </section>
 
+
+    </div>
+
+    <div class="viz-group card" id="dashboard">
+      <div class="group-header">
+        <p class="group-label">Part 4</p>
+        <h2 class="group-title">Learning Patterns Dashboard</h2>
+        <p class="group-intro">An interactive Tableau dashboard that brings several views together: how recall breaks down by word type and language, and when learners practice across the day and week.</p>
+      </div>
+
     <section class="viz">
       <h2>8. Duolingo Learning Patterns Dashboard</h2>
       <p>An interactive Tableau dashboard with four views: the kinds of words learners miss, missed and partially recalled words by language, lessons per hour of the day, and lessons by day and hour. Hover over the charts for details.</p>
       <div class="chart">
-        <div class='tableauPlaceholder' id='viz1795894852572' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DS4200DuolingoVisualizationProject&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1795894852572');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='1627px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        <div class='tableau-fit' id='tableau-fit'><div class='tableauPlaceholder' id='viz1795894852572' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DS4200DuolingoVisualizationProject&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1795894852572');                    var vizElement = divElement.getElementsByTagName('object')[0];                    
+                    // Dashboard size from Tableau (width x height, including the toolbar).
+                    // If you change the dashboard size in Tableau, update these two numbers.
+                    var DASH_W = 1000, DASH_H = 827;
+                    var fitBox = document.getElementById('tableau-fit');
+                    function fitDashboard() {
+                      var boxW = fitBox.clientWidth;
+                      if (boxW < 500) {            // phones: Tableau's own phone layout, no scaling
+                        divElement.style.transform = 'none';
+                        divElement.style.width = '100%';
+                        vizElement.style.width = '100%'; vizElement.style.height = '1627px';
+                        fitBox.style.height = 'auto';
+                        return;
+                      }
+                      var scale = Math.min(1, boxW / DASH_W);
+                      divElement.style.width = DASH_W + 'px';
+                      vizElement.style.width = DASH_W + 'px'; vizElement.style.height = DASH_H + 'px';
+                      divElement.style.transform = 'scale(' + scale + ')';
+                      fitBox.style.height = Math.ceil(DASH_H * scale) + 'px';
+                    }
+                    fitDashboard();
+                    window.addEventListener('resize', fitDashboard);
+                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
       </div>
       <p class="takeaway"><strong>Takeaway:</strong> From the Sankey diagram we are able to see the flow of recall through different word types. We see that the large majority of words are recalled perfectly, with partial and missed recalls less common. We see that nouns and verbs have a larger relative share of the missed words, which may come from verbs having many conjugated forms and nouns varying significantly. In our next graph we can see missed rates are about 7.5-8.3% and partial is about 8.5-10.2%. Partial recall is more common than a complete miss in every language, with Portuguese having the highest partial rate and French having the highest missed rate, although the differences between languages are small. The third graph shows the lessons per hour (UTC) organized by language. What is interesting here is that English and Spanish learners seem to make up most of the spikes and variance in activity, while other languages tend to have a similar amount of activity across times. Finally the heatmap shows us the busiest times in the week and day for lessons. It's clear from both graphs that the evening (in UTC, so not necessarily learners' local time) is the popular time for lessons and that Monday, Thursday and Friday are particularly busy. These range from 3 to 72 lessons per time slot and Monday at hour 21 is the most popular time. We want to caution that these patterns shouldn't be over-read as proof of a relationship because we use only about 5,000 records spanning about 13 days, and some heatmap cells hold very few lessons. Overall, this dashboard suggests that learners recall most words well regardless of language, while activity varies much more by time of day and day of week.</p>
     </section>
 
-    <section id="summary">
+    </div>
+
+    <section id="summary" class="card">
       <h2>Summary of Findings</h2>
           <p>Our visualizations point to three main conclusions about how students learn on Duolingo. First, recall is 
         consistently high and similar across all six languages, staying mostly between 87% and 91%. 
@@ -206,78 +237,50 @@
   </footer>
 
   <script>
-    // Word cloud drawn with D3 + d3-cloud from wordcloud.json (exported by analysis.ipynb)
+    // Word cloud language picker: swap the image when a radio button is chosen.
     const cloudNames = { en: "English", es: "Spanish", fr: "French", de: "German" };
-    const cloudW = 900, cloudH = 500;
-    let cloudData = null;
-    const cloudBox = d3.select("#wordcloud");
-    const cloudTip = d3.select("body").append("div").attr("class", "wordcloud-tip");
-
-    // Seeded random so each language always lays out the same way
-    function seeded(seed) {
-      return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-    }
-
-    function drawCloud(code) {
-      const words = cloudData[code];
-      const size = d3.scaleSqrt()
-        .domain([d3.min(words, d => d.count), d3.max(words, d => d.count)])
-        .range([12, 90]);
-      const rand = seeded(42);
-      const color = () => d3.interpolateViridis(rand() * 0.9); // random viridis colors like the original
-
-      d3.layout.cloud().size([cloudW, cloudH])
-        .words(words.map(d => ({ text: d.text, count: d.count })))
-        .padding(2)
-        .random(seeded(7))
-        .rotate(() => (rand() < 0.1 ? 90 : 0))   // mostly horizontal
-        .font("monospace")
-        .fontSize(d => size(d.count))
-        .on("end", function (placed) {
-          cloudBox.selectAll("*").remove();
-          const svg = cloudBox.append("svg")
-            .attr("viewBox", [0, 0, cloudW, cloudH])
-            .attr("width", cloudW).attr("height", cloudH)
-            .style("background", "#fff");
-          svg.append("g").attr("transform", `translate(${cloudW / 2},${cloudH / 2})`)
-            .selectAll("text").data(placed).join("text")
-            .attr("text-anchor", "middle")
-            .attr("transform", d => `translate(${d.x},${d.y}) rotate(${d.rotate})`)
-            .style("font-size", d => d.size + "px")
-            .style("fill", color)
-            .text(d => d.text)
-            .on("mousemove", (e, d) => cloudTip
-              .style("opacity", 1).style("left", (e.pageX + 12) + "px").style("top", (e.pageY - 28) + "px")
-              .text(d.text + ": practiced " + d.count + (d.count === 1 ? " time" : " times")))
-            .on("mouseout", () => cloudTip.style("opacity", 0));
-          cloudBox.attr("aria-label", "Word cloud of the most practiced " + cloudNames[code] + " words");
-        })
-        .start();
-    }
-
-    d3.json("wordcloud.json").then(function (data) {
-      cloudData = data;
-      drawCloud("en");
-      document.querySelectorAll('input[name="wordcloud-lang"]').forEach(function (radio) {
-        radio.addEventListener("change", function () { drawCloud(radio.value); });
+    document.querySelectorAll('input[name="wordcloud-lang"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        const img = document.getElementById("wordcloud-img");
+        img.src = "images/wordcloud_" + radio.value + ".png";
+        img.alt = "Word cloud of the most practiced " + cloudNames[radio.value] + " words";
       });
     });
   </script>
 
   <script>
-    // Resize each chart iframe to fit the chart inside it
+    // Give every chart the same frame: full width of the box, chart centered, height fit to the chart
+    function fitFrame(frame) {
+      try {
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        doc.body.style.margin = '0';                    // drop the default page margin
+        doc.documentElement.style.overflow = 'hidden';  // no scrollbar inside the frame
+        // Plotly charts: stretch to the standard frame width
+        if (win.Plotly) {
+          doc.querySelectorAll('.plotly-graph-div').forEach(function (div) {
+            win.Plotly.relayout(div, { width: frame.clientWidth, autosize: false });
+          });
+        }
+        // Altair / Vega charts: center them in the frame
+        doc.body.style.width = 'fit-content';
+        doc.body.style.maxWidth = '100%';
+        doc.body.style.marginLeft = 'auto';
+        doc.body.style.marginRight = 'auto';
+        frame.style.height = '0px';
+        frame.style.height = (doc.documentElement.scrollHeight + 4) + 'px'; // small buffer for rounding
+      } catch (err) {
+        // Can't read the iframe (e.g., opened via file://), so keep the CSS height
+      }
+    }
     document.querySelectorAll('.chart iframe').forEach(function (frame) {
       frame.addEventListener('load', function () {
-        try {
-          const doc = frame.contentDocument;
-          doc.body.style.margin = '0';                 // drop Plotly's default page margin
-          doc.documentElement.style.overflow = 'hidden'; // no scrollbar inside the frame
-          frame.style.height = '0px';
-          frame.style.height = (doc.documentElement.scrollHeight + 4) + 'px'; // small buffer for rounding
-        } catch (err) {
-          // Can't read the iframe (e.g., opened via file://), so keep the CSS height
-        }
+        fitFrame(frame);
+        setTimeout(function () { fitFrame(frame); }, 500); // charts that finish drawing late
       });
+    });
+    window.addEventListener('resize', function () {
+      document.querySelectorAll('.chart iframe').forEach(fitFrame);
     });
   </script>
 
