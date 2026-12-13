@@ -37,18 +37,16 @@
         <p class="group-intro"><strong>Accuracy</strong> is how often a learner got a word right in all of their sessions <em>before</em> the current lesson (correct answers &divide; times seen). These figures look at past performance and how well it carries into the next lesson.</p>
       </div>
 
-    <section class="viz">
-      <h2>1. Mean Historical Accuracy by Language Learned</h2>
-      <p>Hover over a bar to see the mean accuracy and the sample size for each language.</p>
+    <section class="viz" id="historical-accuracy-by-language">
+      <h2>1. Historical Accuracy by Language Learned</h2>
+      <p>The left panel shows each language&rsquo;s mean historical accuracy with whiskers extending one standard deviation above and below the mean. The right panel shows the median, the middle 50% of records, and individual outliers.</p>
+      <p id="historical-accuracy-controls">Hover over a bar, box, or dot for its values. Click a mark to highlight that language in both panels. Double-click to show all languages again.</p>
       <div class="chart">
-        <iframe src="charts/chart1.html" title="Mean Historical Accuracy by Language Learned"></iframe>
+        <iframe src="charts/chart1.html"
+                title="Historical accuracy by language learned, with means and boxplots"
+                aria-describedby="historical-accuracy-controls"></iframe>
       </div>
-      <p class="takeaway"><strong>Takeaway:</strong> Historical accuracy is even across the six languages,
-        spanning only about two percentage points from English at the top (90.7%) to French at the bottom (88.4%).
-        The y-axis has been zoomed to 85&ndash;95% to make that spread visible (since on a full 0&ndash;100% scale
-        the bars would look identical). Learners of French are the least accurate on words they have already seen,
-        which is consistent with French spelling and pronunciation being harder to pin down than other
-        languages such as Spanish or Italian.</p>
+      <p class="takeaway"><strong>Takeaway:</strong> The average changes little across languages, from 88.4% for French to 90.7% for English. Accuracy varies more from record to record within each language, with standard deviations of 12.8 to 15.2 percentage points. In four of the six languages, at least half of the records have 100% historical accuracy. The outlier dots show that some records in those same languages had much lower accuracy.</p>
     </section>
 
     <section class="viz">
