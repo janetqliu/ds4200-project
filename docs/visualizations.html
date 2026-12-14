@@ -30,7 +30,7 @@
       <h2><a href="#accuracy">1. Historical Accuracy</a></h2>
       <h2><a href="#recall">2. Current Recall</a></h2>
       <h2><a href="#context">3. Who Learns What, and When</a></h2>
-      <h2><a href="#dashboard">4. Learning Patterns Dashboard</a></h2>
+      <h2><a href="#dashboard">4. Words Learners Miss</a></h2>
     </nav>
 
     <div class="viz-group card" id="accuracy">
@@ -75,7 +75,7 @@
       <div class="group-header">
         <p class="group-label">Part 2</p>
         <h2 class="group-title">Current Recall</h2>
-        <p class="group-intro"><strong>Recall</strong> is how often a learner got a word right <em>within the current lesson</em>. These figures look at what helps or hurts recall: how many times a word has been seen, how long ago it was last practiced, and which day of the week the lesson happened.</p>
+        <p class="group-intro"><strong>Recall</strong> is how often a learner got a word right <em>within the current lesson</em>. These figures look at what helps or hurts recall: how many times a word has been seen, how long ago it was last practiced, which day of the week the lesson happened, and when learners practice.</p>
       </div>
 
     <section class="viz">
@@ -130,17 +130,55 @@
          should be read with caution.</p>
     </section>
 
+    <section class="viz">
+      <h2>6. When Learners Practice</h2>
+      <p>We see when learners are most effective, but when do they actually practice? Two views of when learners practice: lessons per hour of the day (UTC) by language, and lessons by day of the week and hour. Hover over the charts for details.</p>
+      <div class="chart">
+        <div class='tableau-fit' id='tableau-fit-practice'><div class='tableauPlaceholder' id='viz1797206279378' style='position: relative'><noscript><a href='#'><img alt='When Learners Practice ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard12&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DS4200DuolingoVisualizationProject&#47;Dashboard12' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard12&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>
+                  (function () {
+                    var divEl = document.getElementById('viz1797206279378');
+                    var vizEl = divEl.getElementsByTagName('object')[0];
+                    // Dashboard size from Tableau (width x height). Update if you resize the dashboard.
+                    var W = 1000, H = 827;
+                    var box = document.getElementById('tableau-fit-practice');
+                    function fit() {
+                      var boxW = box.clientWidth;
+                      if (boxW < 500) {            // phones: Tableau's own phone layout, no scaling
+                        divEl.style.transform = 'none';
+                        divEl.style.width = '100%';
+                        vizEl.style.width = '100%'; vizEl.style.height = '977px';
+                        box.style.height = 'auto';
+                        return;
+                      }
+                      var scale = Math.min(1, boxW / W);
+                      divEl.style.width = W + 'px';
+                      vizEl.style.width = W + 'px'; vizEl.style.height = H + 'px';
+                      divEl.style.transform = 'scale(' + scale + ')';
+                      box.style.height = Math.ceil(H * scale) + 'px';
+                    }
+                    fit();
+                    window.addEventListener('resize', fit);
+                    var scriptEl = document.createElement('script');
+                    scriptEl.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizEl.parentNode.insertBefore(scriptEl, vizEl);
+                  })();
+                </script>
+        </div>
+      </div>
+      <p class="takeaway"><strong>Takeaway:</strong> The first graph shows the lessons per hour (UTC) organized by language. What is interesting here is that English and Spanish learners seem to make up most of the spikes and variance in activity, while other languages tend to have a similar amount of activity across times. Finally the heatmap shows us the busiest times in the week and day for lessons. It's clear from both graphs that the evening (in UTC, so not necessarily learners' local time) is the popular time for lessons and that Monday, Thursday and Friday are particularly busy. These range from 3 to 72 lessons per time slot and Monday at hour 21 is the most popular time. We want to caution that these patterns shouldn't be over-read as proof of a relationship because we use only about 5,000 records spanning about 13 days, and some heatmap cells hold very few lessons.</p>
+    </section>
+
     </div>
 
     <div class="viz-group card" id="context">
       <div class="group-header">
         <p class="group-label">Part 3</p>
         <h2 class="group-title">Who Learns What, and When</h2>
-        <p class="group-intro">These figures step back from performance to describe the learners themselves: which language pairs they study, which words they practice most, and when they practice.</p>
+        <p class="group-intro">These figures step back from performance to describe the learners themselves: which language pairs they study, and which words they practice most.</p>
       </div>
 
     <section class="viz">
-      <h2>6. Learning Flow Between Languages</h2>
+      <h2>7. Learning Flow Between Languages</h2>
       <p>Hover over links to view more information.</p>
       <div class="chart">
         <iframe src="charts/chart6.html" title="Learning Flow Between Languages"></iframe>
@@ -156,8 +194,8 @@
     </section>
 
     <section class="viz">
-      <h2>7. Most Practiced Words by Language</h2>
-      <p>Pick a language to see which words learners practiced the most. Bigger words were practiced more often.</p>
+      <h2>8. Most Practiced Words by Language</h2>
+      <p>This is an interactive <strong>D3</strong> visualization. Pick a language to see which words learners practiced the most. Bigger words were practiced more often, and hovering over a word shows how many times it was practiced.</p>
       <div class="chart wordcloud-chart">
         <div id="wordcloud" role="img" aria-label="Word cloud of the most practiced English words"></div>
       </div>
@@ -167,7 +205,7 @@
         <label><input type="radio" name="wordcloud-lang" value="fr"><span>French</span></label>
         <label><input type="radio" name="wordcloud-lang" value="de"><span>German</span></label>
       </div>
-      <p class="takeaway"><strong>Takeaway:</strong> This visualization shows the most frequently practiced words in each language, with the size of each word indicating its frequency. Filler words like "the" and "a" are removed so that we can focus on the most important terms. Three themes emerged from these visualizations. The first theme is that across most languages there are certain words that are frequently practiced. This includes verbs that cover eating and drinking, which are the largest in most of the word clouds. Common nouns, or more specifically person nouns (like "man", "girl", "boy"), are also prominently featured. The final theme we see in these clouds is the prominence of food nouns. Even if you only read English, the same pattern appears across languages. Eat, come, and mange or man, hombre, and homme have similar relative sizes across clouds and mean the same thing in their respective languages. This likely reflects Duolingo's consistent focus on high-frequency vocabulary.</p>
+      <p class="takeaway"><strong>Takeaway:</strong> This visualization shows the most frequently practiced words in each language, with the size of each word indicating its frequency. Filler words like "the" and "a" are removed so that we can focus on the most important terms. We did not include Portuguese and Italian because they had too few samples (118 and 322 records, respectively), and we felt that word clouds built from so little data could not accurately represent Duolingo's word learning. Three themes emerged from the word clouds we did create. The first theme is that across most languages, certain words are practiced frequently. This includes verbs that cover eating and drinking, which are the largest words in most of the clouds. The second theme is that common nouns, or more specifically person nouns (like "man," "girl," and "boy"), are also prominently featured. The final theme is the prominence of food nouns. Even if you only read English, the same pattern appears across languages: "eat," "come," and "mange," or "man," "hombre," and "homme," have similar relative sizes across clouds and mean the same thing in their respective languages. This likely reflects Duolingo's consistent focus on high-frequency vocabulary.</p>
     </section>
 
 
@@ -176,40 +214,10 @@
     <div class="viz-group card" id="dashboard">
       <div class="group-header">
         <p class="group-label">Part 4</p>
-        <h2 class="group-title">Learning Patterns Dashboard</h2>
-        <p class="group-intro">An interactive Tableau dashboard that brings several views together: how recall breaks down by word type and language, and when learners practice across the day and week.</p>
+        <h2 class="group-title">Words Learners Miss</h2>
+        <p class="group-intro">An interactive Tableau dashboard of which kinds of words learners miss, and how missed and partially recalled words differ by language.</p>
       </div>
 
-    <section class="viz">
-      <h2>8. Duolingo Learning Patterns Dashboard</h2>
-      <p>An interactive Tableau dashboard with four views: the kinds of words learners miss, missed and partially recalled words by language, lessons per hour of the day, and lessons by day and hour. Hover over the charts for details.</p>
-      <div class="chart">
-        <div class='tableau-fit' id='tableau-fit'><div class='tableauPlaceholder' id='viz1795894852572' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DS4200DuolingoVisualizationProject&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1795894852572');                    var vizElement = divElement.getElementsByTagName('object')[0];                    
-                    // Dashboard size from Tableau (width x height, including the toolbar).
-                    // If you change the dashboard size in Tableau, update these two numbers.
-                    var DASH_W = 1000, DASH_H = 827;
-                    var fitBox = document.getElementById('tableau-fit');
-                    function fitDashboard() {
-                      var boxW = fitBox.clientWidth;
-                      if (boxW < 500) {            // phones: Tableau's own phone layout, no scaling
-                        divElement.style.transform = 'none';
-                        divElement.style.width = '100%';
-                        vizElement.style.width = '100%'; vizElement.style.height = '1627px';
-                        fitBox.style.height = 'auto';
-                        return;
-                      }
-                      var scale = Math.min(1, boxW / DASH_W);
-                      divElement.style.width = DASH_W + 'px';
-                      vizElement.style.width = DASH_W + 'px'; vizElement.style.height = DASH_H + 'px';
-                      divElement.style.transform = 'scale(' + scale + ')';
-                      fitBox.style.height = Math.ceil(DASH_H * scale) + 'px';
-                    }
-                    fitDashboard();
-                    window.addEventListener('resize', fitDashboard);
-                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
-      </div>
-      <p class="takeaway"><strong>Takeaway:</strong> From the Sankey diagram we are able to see the flow of recall through different word types. We see that the large majority of words are recalled perfectly, with partial and missed recalls less common. We see that nouns and verbs have a larger relative share of the missed words, which may come from verbs having many conjugated forms and nouns varying significantly. In our next graph we can see missed rates are about 7.5-8.3% and partial is about 8.5-10.2%. Partial recall is more common than a complete miss in every language, with Portuguese having the highest partial rate and French having the highest missed rate, although the differences between languages are small. The third graph shows the lessons per hour (UTC) organized by language. What is interesting here is that English and Spanish learners seem to make up most of the spikes and variance in activity, while other languages tend to have a similar amount of activity across times. Finally the heatmap shows us the busiest times in the week and day for lessons. It's clear from both graphs that the evening (in UTC, so not necessarily learners' local time) is the popular time for lessons and that Monday, Thursday and Friday are particularly busy. These range from 3 to 72 lessons per time slot and Monday at hour 21 is the most popular time. We want to caution that these patterns shouldn't be over-read as proof of a relationship because we use only about 5,000 records spanning about 13 days, and some heatmap cells hold very few lessons. Overall, this dashboard suggests that learners recall most words well regardless of language, while activity varies much more by time of day and day of week.</p>
-    </section>
 
     <section class="viz">
       <h2>9. Words Learners Miss</h2>
@@ -244,7 +252,9 @@
                     vizEl.parentNode.insertBefore(scriptEl, vizEl);
                   })();
                 </script>
+        </div>
       </div>
+      <p class="takeaway"><strong>Takeaway:</strong> From the Sankey diagram we are able to see the flow of recall through different word types. We see that the large majority of words are recalled perfectly, with partial and missed recalls less common. We see that nouns and verbs have a larger relative share of the missed words, which may come from verbs having many conjugated forms and nouns varying significantly. In our next graph we can see missed rates are about 7.5-8.3% and partial is about 8.5-10.2%. Partial recall is more common than a complete miss in every language, with Portuguese having the highest partial rate and French having the highest missed rate, although the differences between languages are small. Overall, this dashboard suggests that learners recall most words well regardless of language.</p>
     </section>
 
     </div>
@@ -256,7 +266,7 @@
         This suggests that differences between languages, such as French being slightly harder, matter less than we expected. 
         Second, timing matters more than language. Recall declines steadily as more time passes since a word was last 
         practiced, and practice and recall both dip mid-week, which matches the classic forgetting curve and points 
-        to the value of regular review. Third, more practice does not necessarily mean better recall. 
+        to the value of regular review. Practice itself also clusters at certain times: in our sample, lessons peak in the evening (UTC) and are busiest on Monday, Thursday, and Friday. Third, more practice does not necessarily mean better recall. 
         Heavily practiced words and words with a weak history behave in ways that suggest Duolingo's 
         algorithm resurfaces difficult words more often, so exposure reflects struggle as much as it causes learning.</p>
       <h2>Future Work</h2>
