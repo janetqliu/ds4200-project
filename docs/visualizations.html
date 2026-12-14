@@ -211,6 +211,42 @@
       <p class="takeaway"><strong>Takeaway:</strong> From the Sankey diagram we are able to see the flow of recall through different word types. We see that the large majority of words are recalled perfectly, with partial and missed recalls less common. We see that nouns and verbs have a larger relative share of the missed words, which may come from verbs having many conjugated forms and nouns varying significantly. In our next graph we can see missed rates are about 7.5-8.3% and partial is about 8.5-10.2%. Partial recall is more common than a complete miss in every language, with Portuguese having the highest partial rate and French having the highest missed rate, although the differences between languages are small. The third graph shows the lessons per hour (UTC) organized by language. What is interesting here is that English and Spanish learners seem to make up most of the spikes and variance in activity, while other languages tend to have a similar amount of activity across times. Finally the heatmap shows us the busiest times in the week and day for lessons. It's clear from both graphs that the evening (in UTC, so not necessarily learners' local time) is the popular time for lessons and that Monday, Thursday and Friday are particularly busy. These range from 3 to 72 lessons per time slot and Monday at hour 21 is the most popular time. We want to caution that these patterns shouldn't be over-read as proof of a relationship because we use only about 5,000 records spanning about 13 days, and some heatmap cells hold very few lessons. Overall, this dashboard suggests that learners recall most words well regardless of language, while activity varies much more by time of day and day of week.</p>
     </section>
 
+    <section class="viz">
+      <h2>9. Words Learners Miss</h2>
+      <p class="recall-caption"><strong>Recall groups:</strong> <strong>Recalled</strong> = word remembered 100%; <strong>Partial</strong> = remembered between 0% and 100%; <strong>Missed</strong> = 0%.</p>
+      <div class="chart">
+        <div class='tableau-fit' id='tableau-fit-missed'><div class='tableauPlaceholder' id='viz1797206220765' style='position: relative'><noscript><a href='#'><img alt='Words Missed ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard13&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DS4200DuolingoVisualizationProject&#47;Dashboard13' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200DuolingoVisualizationProject&#47;Dashboard13&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>
+                  (function () {
+                    var divEl = document.getElementById('viz1797206220765');
+                    var vizEl = divEl.getElementsByTagName('object')[0];
+                    // Dashboard size from Tableau (width x height). Update if you resize the dashboard.
+                    var W = 1000, H = 827;
+                    var box = document.getElementById('tableau-fit-missed');
+                    function fit() {
+                      var boxW = box.clientWidth;
+                      if (boxW < 500) {            // phones: Tableau's own phone layout, no scaling
+                        divEl.style.transform = 'none';
+                        divEl.style.width = '100%';
+                        vizEl.style.width = '100%'; vizEl.style.height = '777px';
+                        box.style.height = 'auto';
+                        return;
+                      }
+                      var scale = Math.min(1, boxW / W);
+                      divEl.style.width = W + 'px';
+                      vizEl.style.width = W + 'px'; vizEl.style.height = H + 'px';
+                      divEl.style.transform = 'scale(' + scale + ')';
+                      box.style.height = Math.ceil(H * scale) + 'px';
+                    }
+                    fit();
+                    window.addEventListener('resize', fit);
+                    var scriptEl = document.createElement('script');
+                    scriptEl.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizEl.parentNode.insertBefore(scriptEl, vizEl);
+                  })();
+                </script>
+      </div>
+    </section>
+
     </div>
 
     <section id="summary" class="card">
